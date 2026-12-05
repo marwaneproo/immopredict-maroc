@@ -1,0 +1,25 @@
+# ============================================================
+#  ImmoPredict Maroc — Thème et configuration Streamlit
+# ============================================================
+#  Sans ce fichier, Streamlit applique son thème par défaut dont
+#  la couleur primaire est le rouge #FF4B4B. Les boutons, la barre
+#  de progression et la puce du menu latéral apparaissaient donc
+#  en rouge dans une charte graphique bleue.
+#
+#  Les valeurs ci-dessous doivent rester alignées sur COLORS
+#  dans config.py.
+# ============================================================
+
+[theme]
+primaryColor             = "#2563eb"   # COLORS["primary"]
+backgroundColor          = "#ffffff"
+secondaryBackgroundColor = "#f1f5f9"   # COLORS["light"]
+textColor                = "#0f172a"   # COLORS["dark"]
+font                     = "sans serif"
+
+[client]
+# Masque le menu développeur pendant les démonstrations
+toolbarMode = "minimal"
+
+[server]
+maxUploadSize = 20

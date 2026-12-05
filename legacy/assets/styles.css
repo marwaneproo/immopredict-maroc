@@ -1,0 +1,267 @@
+/* ============================================================
+   ImmoPredict Maroc — Feuille de style de l'application
+   ============================================================
+   Ce fichier n'utilise QUE des variables CSS (var(--...)).
+   Elles sont générées automatiquement depuis config.py par
+   utils/styling.py, qui injecte un bloc :root avant ce fichier.
+
+   Correspondance des noms :
+     COLORS["primary"]  → var(--color-primary)
+     COLORS["primary_dk"] → var(--color-primary-dk)
+     RADIUS["md"]       → var(--radius-md)
+     SHADOW["lg"]       → var(--shadow-lg)
+     SPACE["xl"]        → var(--space-xl)
+     FONT_SIZES["h2"]   → var(--text-h2)
+     FONT_FAMILY        → var(--font-family)
+
+   → Pour changer une couleur ou un espacement, modifier config.py,
+     jamais ce fichier.
+   ============================================================ */
+
+/* ── Mise en page globale ─────────────────────────────────── */
+.block-container {
+    padding-top: var(--space-xl);
+}
+
+/* ── Bandeau de titre de page (hero) ──────────────────────── */
+.hero {
+    background: linear-gradient(135deg,
+                var(--color-primary-dk) 0%,
+                var(--color-primary) 100%);
+    padding: var(--space-xl) var(--space-2xl);
+    border-radius: var(--radius-xl);
+    margin-bottom: var(--space-lg);
+    box-shadow: var(--shadow-lg);
+    font-family: var(--font-family);
+}
+
+.hero h1 {                       /* niveau : display / 800 */
+    color: #ffffff;
+    margin: 0;
+    font-size: var(--text-display);
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.hero p {                        /* niveau : body / 400 */
+    color: var(--color-on-primary);
+    margin: var(--space-xs) 0 0 0;
+    font-size: var(--text-body);
+}
+
+/* ── Carte d'indicateur (KPI) ─────────────────────────────── */
+.kpi-card {
+    background: #ffffff;
+    border-radius: var(--radius-md);
+    padding: var(--space-md) var(--space-lg);
+    box-shadow: var(--shadow-md);
+    border-top: 4px solid var(--color-primary);
+    font-family: var(--font-family);
+}
+
+.kpi-card .kpi-label {           /* niveau : caption / 500 */
+    color: var(--color-muted);
+    font-size: var(--text-caption);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.kpi-card .kpi-value {           /* niveau : value / 800 */
+    color: var(--color-dark);
+    font-size: var(--text-value);
+    font-weight: 800;
+    margin-top: var(--space-xs);
+    line-height: 1.15;
+}
+
+.kpi-card .kpi-sub {             /* niveau : caption / 500 */
+    color: var(--color-muted-lt);
+    font-size: var(--text-caption);
+    font-weight: 500;
+}
+
+/* ── Carte de résultat (prix estimé) ──────────────────────── */
+.price-card {
+    background: linear-gradient(135deg,
+                var(--color-success) 0%,
+                var(--color-success-lt) 100%);
+    padding: var(--space-xl);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    box-shadow: var(--shadow-success);
+    font-family: var(--font-family);
+}
+
+.price-card .label {             /* niveau : body / 400 */
+    color: var(--color-on-success);
+    font-size: var(--text-body);
+}
+
+.price-card .value {             /* niveau : hero / 800 */
+    color: #ffffff;
+    font-size: var(--text-hero);
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.price-card .sub {               /* niveau : body / 400 */
+    color: var(--color-on-success-sub);
+    font-size: var(--text-body);
+    margin-top: var(--space-xs);
+}
+
+/* ============================================================
+   BARRE LATÉRALE
+   ============================================================
+   ⚠️ Les sélecteurs [data-testid="..."] ciblent le DOM interne de
+   Streamlit. Ils sont stables sur la 1.60 mais peuvent changer lors
+   d'une montée de version majeure. Si le menu reprend l'apparence
+   de boutons radio par défaut, c'est que ces sélecteurs ne
+   correspondent plus (l'application continue de fonctionner).
+   ============================================================ */
+
+[data-testid="stSidebar"] {
+    border-right: 1px solid var(--color-border);
+}
+
+/* ── Bloc de marque ───────────────────────────────────────── */
+.sb-brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-xs) 0 var(--space-md) 0;
+    font-family: var(--font-family);
+}
+
+.sb-brand .mark {                /* pastille dégradée portant l'icône */
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    font-size: 1.45rem;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg,
+                var(--color-primary-dk) 0%,
+                var(--color-primary) 100%);
+    box-shadow: var(--shadow-md);
+}
+
+.sb-brand .name {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--color-dark);
+    line-height: 1.2;
+}
+
+.sb-brand .tag {
+    font-size: var(--text-micro);
+    font-weight: 500;
+    color: var(--color-muted);
+    line-height: 1.3;
+}
+
+/* ── Navigation : menu en boutons ─────────────────────────────
+   Le menu est construit avec de vrais st.button (voir utils/ui.py) :
+     · entrée active   → type="primary"   (bleu plein, rendu Streamlit)
+     · autres entrées  → type="tertiary"  (plat, sans bordure)
+
+   L'état actif vient donc de Streamlit et NON de ce fichier : si ces
+   règles ne s'appliquent pas, le menu reste parfaitement utilisable.
+   La portée est assurée par st.container(key="nav_menu"), qui produit
+   la classe documentée .st-key-nav_menu — aucun testid interne n'est
+   ciblé, contrairement à la tentative précédente sur st.radio.
+   ------------------------------------------------------------ */
+
+/* Base commune : toutes les entrées sont encadrées et colorées. */
+.st-key-nav_menu button {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 0.55rem 0.8rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: #ffffff;
+    color: var(--color-dark);
+    font-family: var(--font-family);
+    font-size: var(--text-body);
+    font-weight: 600;
+    box-shadow: var(--shadow-sm);
+    transition: background 0.15s ease, border-color 0.15s ease,
+                color 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Le libellé est rendu en Markdown : il faut aligner le <p> lui-même,
+   sinon il reste centré malgré le justify-content du bouton (c'était le
+   défaut du premier essai). `color: inherit` laisse la couleur du bouton
+   piloter celle du texte. */
+.st-key-nav_menu button p {
+    text-align: left;
+    color: inherit;
+    font-weight: inherit;
+    margin: 0;
+}
+
+.st-key-nav_menu button:hover {
+    background: var(--color-primary-lt);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    box-shadow: var(--shadow-md);
+}
+
+/* ── Entrée active ────────────────────────────────────────────
+   Ciblée par la clé "nav_actif" → classe .st-key-nav_actif.
+   Ces règles doivent rester APRÈS celles de la base : à spécificité
+   égale, la dernière l'emporte. */
+.st-key-nav_actif button {
+    background: linear-gradient(135deg,
+                var(--color-primary-dk) 0%,
+                var(--color-primary) 100%);
+    border-color: var(--color-primary-dk);
+    color: #ffffff;
+    font-weight: 700;
+    box-shadow: var(--shadow-md);
+}
+
+.st-key-nav_actif button:hover {
+    background: var(--color-primary-dk);
+    border-color: var(--color-primary-dk);
+    color: #ffffff;
+}
+
+/* ── Statistiques du jeu de données ───────────────────────── */
+.sb-stat {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-xs);
+    padding: 0.3rem 0;
+    font-family: var(--font-family);
+    font-size: var(--text-caption);
+    font-weight: 500;
+    color: var(--color-muted);
+}
+
+.sb-stat b {
+    color: var(--color-dark);
+    font-weight: 700;
+}
+
+/* ── Pied de la barre latérale ────────────────────────────── */
+.sb-foot {
+    font-family: var(--font-family);
+    font-size: var(--text-micro);
+    font-weight: 500;
+    color: var(--color-muted-lt);
+    line-height: 1.6;
+    padding-top: var(--space-sm);
+}
+
+/* ── Encadré d'information ────────────────────────────────── */
+.info-box {
+    background: var(--color-light);
+    border-left: 4px solid var(--color-primary);
+    padding: var(--space-md);
+    border-radius: var(--radius-sm);
+    margin-top: var(--space-md);
+    font-family: var(--font-family);
+}
