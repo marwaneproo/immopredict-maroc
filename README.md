@@ -2,12 +2,6 @@
 
 ### AI-Powered Real Estate Intelligence Platform
 
-\<p align="center">   \<strong>Intelligent Property Valuation. Data-Driven Market Insights. Smarter Real Estate Decisions.\</strong> \</p>
-
-\<p align="center">   \<img src="[https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white](https://img.shields.io/badge/Python-3.12-3776AB?logo=python\&logoColor=white)" alt="Python"/>   \<img src="[https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi\&logoColor=white)" alt="FastAPI"/>   \<img src="[https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black](https://img.shields.io/badge/React-18-61DAFB?logo=react\&logoColor=black)" alt="React"/>   \<img src="[https://img.shields.io/badge/TypeScript-Frontend-3178C6?logo=typescript&logoColor=white](https://img.shields.io/badge/TypeScript-Frontend-3178C6?logo=typescript\&logoColor=white)" alt="TypeScript"/>   \<img src="[https://img.shields.io/badge/PostgreSQL-Database-4169E1?logo=postgresql&logoColor=white](https://img.shields.io/badge/PostgreSQL-Database-4169E1?logo=postgresql\&logoColor=white)" alt="PostgreSQL"/>   \<img src="[https://img.shields.io/badge/CatBoost-Machine%20Learning-FFCC00](https://img.shields.io/badge/CatBoost-Machine%20Learning-FFCC00)" alt="CatBoost"/>   \<img src="[https://img.shields.io/badge/Docker-Containerized-2496ED?logo=docker&logoColor=white](https://img.shields.io/badge/Docker-Containerized-2496ED?logo=docker\&logoColor=white)" alt="Docker"/> \</p>
-
----
-
 ## Overview
 
 **ImmoPredict Maroc** is an AI-powered real estate intelligence platform designed to modernize property valuation and market analysis in Morocco.
@@ -572,8 +566,4 @@ GitHub: [@marwaneproo](https://github.com/marwaneproo)
 
 ---
 
-\<p align="center">
-&#x20; \<strong>ImmoPredict Maroc\</strong>\<br/>
-&#x20; Turning Real Estate Data into Intelligent Decisions.
-\</p>
 
