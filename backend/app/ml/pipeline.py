@@ -207,6 +207,7 @@ class PredictionService:
         nb_salles_bain = int(infos["nb_salles_bain"])
         superficie = float(infos["superficie"])
 
+        
         row = {
             "superficie": superficie,
             "nb_chambres": nb_chambres,
